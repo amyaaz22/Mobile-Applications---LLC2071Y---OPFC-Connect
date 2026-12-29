@@ -23,8 +23,13 @@ export default function Sidebar({ role, userName, permissions }: { role: string;
   }
 
   return (
-    <aside className="hidden md:flex flex-col w-64 h-screen bg-[#091520] border-r border-white/5 fixed left-0 top-0 z-40 overflow-hidden">
-      <div className="p-5 border-b border-white/5 flex-shrink-0">
+    // Glass panel floating over the page instead of an opaque rail — uses
+    // the shared `.glass-strong` token (translucent navy + blur) so this
+    // still reads as the same navy/teal brand, just as a layered surface
+    // rather than a flat fill. `.transition-smooth` keeps motion consistent
+    // with the rest of the glassmorphism pass.
+    <aside className="hidden md:flex flex-col w-64 h-screen glass-strong fixed left-0 top-0 z-40 overflow-hidden">
+      <div className="p-5 border-b border-white/10 flex-shrink-0">
         <div className="flex items-center gap-3">
           <Logo size={40} />
           <div>
@@ -40,7 +45,7 @@ export default function Sidebar({ role, userName, permissions }: { role: string;
              pathname.startsWith(item.href))
           return (
             <Link key={item.href} href={item.href}
-              className={cn(isActive ? 'nav-item-active' : 'nav-item', 'text-sm')}>
+              className={cn(isActive ? 'nav-item-active' : 'nav-item', 'text-sm transition-smooth')}>
               <item.icon size={18}/>
               <span>{item.label}</span>
               {isActive && <ChevronRight size={14} className="ml-auto opacity-50"/>}
@@ -48,7 +53,7 @@ export default function Sidebar({ role, userName, permissions }: { role: string;
           )
         })}
       </nav>
-      <div className="p-4 border-t border-white/5 flex-shrink-0">
+      <div className="p-4 border-t border-white/10 flex-shrink-0">
         <div className="flex items-center gap-3 px-3 py-2 mb-2">
           <div className="w-8 h-8 rounded-full bg-teal-400/20 border border-teal-400/30 flex items-center justify-center flex-shrink-0">
             <span className="text-teal-400 font-bold text-xs">{userName[0]?.toUpperCase()}</span>
@@ -59,7 +64,7 @@ export default function Sidebar({ role, userName, permissions }: { role: string;
           </div>
         </div>
         <button onClick={handleLogout}
-          className="flex items-center gap-2 px-4 py-2.5 w-full rounded-xl text-white/50 hover:text-red-400 hover:bg-red-400/10 transition-all text-sm">
+          className="flex items-center gap-2 px-4 py-2.5 w-full rounded-xl text-white/50 hover:text-red-400 hover:bg-red-400/10 transition-smooth text-sm">
           <LogOut size={16}/> Sign Out
         </button>
       </div>

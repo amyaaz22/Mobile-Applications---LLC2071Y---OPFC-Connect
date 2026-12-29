@@ -39,11 +39,15 @@ export default function MobileNav({ role, userName, permissions }: { role: strin
 
   return (
     <>
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#091520]/95 backdrop-blur-lg border-t border-white/5">
+      {/* Floating glass panel instead of a flat fill — `.glass-strong` gives
+          the same translucent-navy + blur treatment as the desktop Sidebar
+          so both chrome pieces read as one consistent glassmorphism pass
+          rather than two different navs. */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 glass-strong rounded-t-2xl">
         <div className="flex items-center justify-around px-2 py-2">
           {primaryItems.map(({ href, label, icon: Icon }) => (
             <Link key={href} href={href}
-              className={cn('flex flex-col items-center gap-1 px-3 py-2 rounded-xl transition-all',
+              className={cn('flex flex-col items-center gap-1 px-3 py-2 rounded-xl transition-smooth',
                 isActive(href) ? 'text-teal-400' : 'text-white/40 hover:text-white/70')}>
               <Icon size={20} strokeWidth={isActive(href) ? 2.5 : 1.5}/>
               <span className="text-[10px] font-semibold">{label}</span>
@@ -51,7 +55,7 @@ export default function MobileNav({ role, userName, permissions }: { role: strin
           ))}
           {hasMore && (
             <button onClick={() => setMoreOpen(true)}
-              className={cn('flex flex-col items-center gap-1 px-3 py-2 rounded-xl transition-all',
+              className={cn('flex flex-col items-center gap-1 px-3 py-2 rounded-xl transition-smooth',
                 moreOpen ? 'text-teal-400' : 'text-white/40 hover:text-white/70')}>
               <Menu size={20} strokeWidth={moreOpen ? 2.5 : 1.5}/>
               <span className="text-[10px] font-semibold">More</span>
@@ -67,12 +71,16 @@ export default function MobileNav({ role, userName, permissions }: { role: strin
           mobile with no way to navigate to it at all. */}
       {hasMore && moreOpen && (
         <div className="md:hidden fixed inset-0 z-[60] flex flex-col justify-end">
-          <div className="absolute inset-0 bg-black/60" onClick={() => setMoreOpen(false)}/>
-          <div className="relative bg-[#0D1B2A] rounded-t-3xl border-t border-white/10 max-h-[80vh] flex flex-col"
+          <div className="absolute inset-0 bg-black/60 transition-smooth" onClick={() => setMoreOpen(false)}/>
+          {/* `.glass-strong` again — the sheet is the same floating-panel
+              language as the bottom bar and desktop Sidebar, just a bigger
+              sheet, so the whole nav system (not just one piece of it)
+              reads as glassmorphism. */}
+          <div className="relative glass-strong rounded-t-3xl max-h-[80vh] flex flex-col"
             style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
             <div className="flex items-center justify-between px-5 pt-5 pb-3 flex-shrink-0">
               <h2 className="page-title" style={{ fontSize: 20 }}>Menu</h2>
-              <button onClick={() => setMoreOpen(false)} className="text-white/40 hover:text-white p-1">
+              <button onClick={() => setMoreOpen(false)} className="text-white/40 hover:text-white p-1 transition-smooth">
                 <X size={22}/>
               </button>
             </div>
@@ -80,17 +88,17 @@ export default function MobileNav({ role, userName, permissions }: { role: strin
               <div className="grid grid-cols-3 gap-3">
                 {fullNav.map(({ href, label, icon: Icon }) => (
                   <Link key={href} href={href} onClick={() => setMoreOpen(false)}
-                    className={cn('flex flex-col items-center gap-2 text-center py-4 px-2 rounded-2xl border transition-all',
+                    className={cn('flex flex-col items-center gap-2 text-center py-4 px-2 rounded-2xl transition-smooth',
                       isActive(href)
-                        ? 'bg-teal-400/10 border-teal-400/30 text-teal-400'
-                        : 'bg-white/[0.03] border-white/5 text-white/60 hover:border-white/20 hover:text-white')}>
+                        ? 'bg-teal-400/10 border border-teal-400/30 text-teal-400'
+                        : 'glass-subtle text-white/60 hover:border-white/20 hover:text-white')}>
                     <Icon size={22} strokeWidth={isActive(href) ? 2.5 : 1.5}/>
                     <span className="text-[11px] font-semibold leading-tight">{label}</span>
                   </Link>
                 ))}
               </div>
             </div>
-            <div className="border-t border-white/5 px-5 py-4 flex-shrink-0">
+            <div className="border-t border-white/10 px-5 py-4 flex-shrink-0">
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-8 h-8 rounded-full bg-teal-400/20 border border-teal-400/30 flex items-center justify-center flex-shrink-0">
                   <span className="text-teal-400 font-bold text-xs">{userName?.[0]?.toUpperCase() ?? '?'}</span>
@@ -101,7 +109,7 @@ export default function MobileNav({ role, userName, permissions }: { role: strin
                 </div>
               </div>
               <button onClick={handleLogout}
-                className="flex items-center gap-2 px-4 py-2.5 w-full rounded-xl text-white/50 hover:text-red-400 hover:bg-red-400/10 transition-all text-sm">
+                className="flex items-center gap-2 px-4 py-2.5 w-full rounded-xl text-white/50 hover:text-red-400 hover:bg-red-400/10 transition-smooth text-sm">
                 <LogOut size={16}/> Sign Out
               </button>
             </div>
