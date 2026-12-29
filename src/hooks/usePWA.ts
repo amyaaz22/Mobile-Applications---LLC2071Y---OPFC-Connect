@@ -36,10 +36,22 @@ export function usePWA() {
     }
     window.addEventListener('beforeinstallprompt', handleInstall)
 
+    // Once the browser reports a real install (whether triggered by our own
+    // button or the browser's native UI/menu), the deferred prompt we were
+    // holding is spent — Chrome throws if `.prompt()` is called on it again.
+    // Without this, a stale `isInstallable=true` could still show an
+    // "Install Now" button after the app was already installed another way.
+    const handleAppInstalled = () => {
+      setDeferredPrompt(null)
+      setIsInstallable(false)
+    }
+    window.addEventListener('appinstalled', handleAppInstalled)
+
     return () => {
       window.removeEventListener('online', handleOnline)
       window.removeEventListener('offline', handleOffline)
       window.removeEventListener('beforeinstallprompt', handleInstall)
+      window.removeEventListener('appinstalled', handleAppInstalled)
     }
   }, [])
 
