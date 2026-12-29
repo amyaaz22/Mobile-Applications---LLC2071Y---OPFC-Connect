@@ -162,7 +162,7 @@ export default function NewDrillSheetPage() {
           </div>
           <div className="space-y-1.5 max-h-64 overflow-y-auto">
             {players.map(p => (
-              <label key={p.id} className={`flex items-center gap-3 p-2.5 rounded-xl cursor-pointer transition-all
+              <label key={p.id} className={`flex items-center gap-3 p-2.5 rounded-xl cursor-pointer transition-smooth
                 ${selected[p.id] ? 'bg-teal-400/10 border border-teal-400/20' : 'hover:bg-white/5 border border-transparent'}`}>
                 <input type="checkbox" className="accent-teal-400 w-4 h-4"
                   checked={!!selected[p.id]}

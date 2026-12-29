@@ -40,7 +40,7 @@ function InviteModal({ role, onClose, onSent }: { role: 'coach' | 'parent'; onCl
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4">
-      <div className="card w-full sm:max-w-sm rounded-b-none sm:rounded-2xl p-5 space-y-4">
+      <div className="card-glass w-full sm:max-w-sm rounded-b-none sm:rounded-2xl p-5 space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-white font-bold text-lg">Invite {role === 'coach' ? 'Coach' : 'Parent'}</h2>
           <button onClick={onClose} className="text-white/40 hover:text-white p-1"><X size={18}/></button>
@@ -87,7 +87,7 @@ function GuardianEditModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4">
-      <div className="card w-full sm:max-w-sm rounded-b-none sm:rounded-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div className="card-glass w-full sm:max-w-sm rounded-b-none sm:rounded-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between">
           <h2 className="text-white font-bold text-lg">Edit Guardian</h2>
           <button onClick={onClose} className="text-white/40 hover:text-white p-1"><X size={18}/></button>
@@ -147,7 +147,7 @@ function GuardianInviteModal({ guardian, onClose, onSend }: { guardian: any; onC
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4">
-      <div className="card w-full sm:max-w-sm rounded-b-none sm:rounded-2xl p-5 space-y-4">
+      <div className="card-glass w-full sm:max-w-sm rounded-b-none sm:rounded-2xl p-5 space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-white font-bold text-lg">Grant Access</h2>
           <button onClick={onClose} className="text-white/40 hover:text-white p-1"><X size={18}/></button>
@@ -638,17 +638,17 @@ export default function StaffPage() {
 
       <div className="flex gap-2 mb-6">
         <button onClick={() => setTab('coaches')}
-          className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-all flex items-center gap-2
+          className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-smooth flex items-center gap-2
             ${tab === 'coaches' ? 'bg-teal-400/10 border-teal-400/30 text-teal-400' : 'border-white/10 text-white/50 hover:text-white'}`}>
           <Users2 size={14}/> Coaches ({coaches.length})
         </button>
         <button onClick={() => setTab('parents')}
-          className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-all flex items-center gap-2
+          className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-smooth flex items-center gap-2
             ${tab === 'parents' ? 'bg-teal-400/10 border-teal-400/30 text-teal-400' : 'border-white/10 text-white/50 hover:text-white'}`}>
           <UserPlus size={14}/> Parents ({guardians.length})
         </button>
         <button onClick={() => setTab('applications')}
-          className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-all flex items-center gap-2
+          className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-smooth flex items-center gap-2
             ${tab === 'applications' ? 'bg-teal-400/10 border-teal-400/30 text-teal-400' : 'border-white/10 text-white/50 hover:text-white'}`}>
           <ClipboardList size={14}/> Applications {coachApps.filter(a => a.status === 'pending').length > 0 ? `(${coachApps.filter(a => a.status === 'pending').length})` : ''}
         </button>
@@ -672,7 +672,7 @@ export default function StaffPage() {
           </div>
 
           {/* Promote existing */}
-          <div className="card p-4 mb-5">
+          <div className="card-glass p-4 mb-5">
             <label className="label mb-1.5 block">Promote an existing account</label>
             <div className="flex gap-2">
               <div className="relative flex-1">
@@ -709,7 +709,7 @@ export default function StaffPage() {
           ) : (
             <div className="space-y-2">
               {coaches.map(c => (
-                <div key={c.id} className="card p-4">
+                <div key={c.id} className="card-glass-hover p-4">
                   <div className="flex items-center justify-between gap-3 mb-2">
                     <div className="flex items-center gap-3">
                       <div className="w-9 h-9 rounded-full bg-teal-400/10 flex items-center justify-center flex-shrink-0">
@@ -745,7 +745,7 @@ export default function StaffPage() {
                       <div className="flex gap-1.5 flex-wrap">
                         {categories.map(cat => (
                           <button key={cat} onClick={() => toggleCategory(c.id, c.assigned_categories, cat)}
-                            className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all
+                            className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-smooth
                               ${(c.assigned_categories ?? []).includes(cat) ? 'bg-teal-400/10 border-teal-400/30 text-teal-400' : 'border-white/10 text-white/40 hover:text-white'}`}>
                             {cat}
                           </button>
@@ -763,7 +763,7 @@ export default function StaffPage() {
                         {COACH_PERMISSION_AREAS.map(({ key, label }) => (
                           <button key={key} disabled={!viewerIsFullAdmin}
                             onClick={() => togglePermission(c.id, c.permissions, key)}
-                            className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all disabled:opacity-40 disabled:cursor-not-allowed
+                            className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-smooth disabled:opacity-40 disabled:cursor-not-allowed
                               ${(c.permissions ?? []).includes(key) ? 'bg-purple-400/10 border-purple-400/30 text-purple-300' : 'border-white/10 text-white/40 hover:text-white'}`}
                             title={label}>
                             {label}
@@ -786,7 +786,7 @@ export default function StaffPage() {
                         {PERMISSION_AREAS.map(({ key, label }) => (
                           <button key={key} disabled={!viewerIsFullAdmin || c.id === viewerId}
                             onClick={() => togglePermission(c.id, c.permissions, key)}
-                            className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all disabled:opacity-40 disabled:cursor-not-allowed
+                            className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-smooth disabled:opacity-40 disabled:cursor-not-allowed
                               ${(c.permissions ?? []).includes(key) ? 'bg-purple-400/10 border-purple-400/30 text-purple-300' : 'border-white/10 text-white/40 hover:text-white'}`}
                             title={c.id === viewerId ? 'Can\'t change your own permissions' : label}>
                             {label}
@@ -826,7 +826,7 @@ export default function StaffPage() {
           <p className="text-white/25 text-xs mb-4">Import matches rows to players by Player Code and updates that player's guardian contact — export first to get the right codes.</p>
 
           {selectedGuardians.size > 0 && (
-            <div className="card p-3 mb-4 flex flex-wrap items-center gap-3 border border-teal-400/20 bg-teal-400/5">
+            <div className="card-glass p-3 mb-4 flex flex-wrap items-center gap-3 border border-teal-400/20 bg-teal-400/5">
               <span className="text-white text-sm font-semibold">{selectedGuardians.size} selected</span>
               <button onClick={() => setSelectedGuardians(new Set())} className="text-white/40 text-xs hover:text-white flex items-center gap-1">
                 <X size={12}/> Clear
@@ -920,7 +920,7 @@ export default function StaffPage() {
           <div className="flex gap-2 mb-5">
             {(['pending', 'approved', 'rejected'] as const).map(t => (
               <button key={t} onClick={() => setAppsTab(t)}
-                className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold text-center border transition-all capitalize
+                className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold text-center border transition-smooth capitalize
                   ${appsTab === t ? 'bg-teal-400/10 border-teal-400/30 text-teal-400' : 'border-white/10 text-white/40 hover:text-white/70'}`}>
                 {t}{t === 'pending' && coachApps.filter(a => a.status === 'pending').length > 0 ? ` (${coachApps.filter(a => a.status === 'pending').length})` : ''}
               </button>
@@ -934,10 +934,10 @@ export default function StaffPage() {
           ) : (
             <div className="space-y-3">
               {coachApps.filter(a => a.status === appsTab).length === 0 && (
-                <div className="card p-8 text-center text-white/30">No {appsTab} applications.</div>
+                <div className="card-glass p-8 text-center text-white/30">No {appsTab} applications.</div>
               )}
               {coachApps.filter(a => a.status === appsTab).map(app => (
-                <div key={app.id} className="card p-4">
+                <div key={app.id} className="card-glass-hover p-4">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="text-white font-semibold text-sm">{app.full_name}</p>
@@ -975,15 +975,15 @@ export default function StaffPage() {
                     ) : (
                       <div className="flex gap-2 pt-3 mt-3 border-t border-white/5">
                         <button type="button" onClick={() => { setRejectingAppId(app.id); setRejectAppNote('') }}
-                          className="flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-medium rounded-xl border border-red-500/20 text-red-400 hover:bg-red-500/10 transition-all">
+                          className="flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-medium rounded-xl border border-red-500/20 text-red-400 hover:bg-red-500/10 transition-smooth">
                           <XCircle size={14}/> Reject
                         </button>
                         <button type="button" onClick={() => approveApplication(app)} disabled={approvingId === app.id}
-                          className="flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-medium rounded-xl bg-teal-400 text-[#0D1B2A] hover:bg-teal-300 transition-all disabled:opacity-50">
+                          className="flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-medium rounded-xl bg-teal-400 text-[#0D1B2A] hover:bg-teal-300 transition-smooth disabled:opacity-50">
                           <CheckCircle2 size={14}/> {approvingId === app.id ? 'Approving…' : 'Approve & Invite'}
                         </button>
                         <button type="button" onClick={() => deleteApplication(app)} title="Delete"
-                          className="p-2 rounded-lg text-white/30 hover:text-red-400 hover:bg-red-400/10 transition-all">
+                          className="p-2 rounded-lg text-white/30 hover:text-red-400 hover:bg-red-400/10 transition-smooth">
                           <Trash2 size={15}/>
                         </button>
                       </div>

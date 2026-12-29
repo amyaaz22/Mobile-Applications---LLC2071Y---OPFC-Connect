@@ -13,7 +13,7 @@ function CategoryChips({ categories, selected, onToggle, includeAll = true }: { 
     <div className="flex gap-1.5 flex-wrap">
       {allCats.map(c => (
         <button key={c} type="button" onClick={() => onToggle(c)}
-          className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all
+          className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-smooth
             ${selected.includes(c) ? 'bg-teal-400/10 border-teal-400/30 text-teal-400' : 'border-white/10 text-white/50 hover:text-white'}`}>
           {c}
         </button>
@@ -235,7 +235,7 @@ export default function PointsPage() {
             {rules.map(rule => {
               const cats: string[] = rule.category ?? ['All']
               return (
-                <div key={rule.id} className="card p-4 flex items-center gap-3">
+                <div key={rule.id} className="card-glass-hover p-4 flex items-center gap-3">
                   <span className="text-2xl flex-shrink-0">{rule.icon}</span>
                   <div className="flex-1">
                     <p className="text-white font-semibold text-sm">{rule.name}</p>
@@ -285,7 +285,7 @@ export default function PointsPage() {
 
             <div className="space-y-2">
               {globalAwards.map(g => (
-                <div key={g.id} className="card p-3 flex items-center gap-3 border-purple-500/20">
+                <div key={g.id} className="card-glass-hover p-3 flex items-center gap-3 border-purple-500/20">
                   <Gift size={16} className="text-purple-400 flex-shrink-0"/>
                   <div className="flex-1">
                     <p className="text-white text-sm font-semibold">{g.title}</p>
@@ -345,7 +345,7 @@ export default function PointsPage() {
               </div>
               <div className="space-y-1.5 max-h-64 overflow-y-auto">
                 {filteredPlayers.map(p => (
-                  <label key={p.id} className={`flex items-center gap-3 p-2.5 rounded-xl cursor-pointer transition-all
+                  <label key={p.id} className={`flex items-center gap-3 p-2.5 rounded-xl cursor-pointer transition-smooth
                     ${awardMap[p.id] ? 'bg-teal-400/10 border border-teal-400/20' : 'hover:bg-white/5 border border-transparent'}`}>
                     <input type="checkbox" className="accent-teal-400 w-4 h-4"
                       checked={!!awardMap[p.id]}

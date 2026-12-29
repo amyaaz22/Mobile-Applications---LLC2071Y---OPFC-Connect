@@ -99,27 +99,27 @@ export default function CoachDashboard() {
 
       {/* Admin bird's-eye overview */}
       {admin && (
-        <div className="card p-5 mb-8 border-teal-400/15 bg-teal-400/3">
+        <div className="card-glass p-5 mb-8 border-teal-400/15 bg-teal-400/[0.04]">
           <div className="flex items-center gap-2 mb-4">
             <ShieldCheck size={16} className="text-teal-400"/>
             <h2 className="section-title mb-0">Club Overview</h2>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-4">
-            <Link href="/coach/finance" className="p-3 rounded-xl hover:bg-white/5 transition-colors">
+            <Link href="/coach/finance" className="p-3 rounded-xl hover:bg-white/5 transition-smooth">
               <div className={`text-2xl font-black font-condensed ${admin.balance >= 0 ? 'text-teal-400' : 'text-red-400'}`}>Rs {admin.balance.toLocaleString()}</div>
               <div className="text-white/40 text-xs mt-1 flex items-center gap-1"><PiggyBank size={12}/> Club balance</div>
             </Link>
-            <Link href="/coach/payments" className="p-3 rounded-xl hover:bg-white/5 transition-colors">
+            <Link href="/coach/payments" className="p-3 rounded-xl hover:bg-white/5 transition-smooth">
               <div className="text-2xl font-black font-condensed text-amber-400">{admin.entryOutstanding}</div>
               <div className="text-white/40 text-xs mt-1 flex items-center gap-1"><Wallet size={12}/> Entry fees outstanding</div>
             </Link>
-            <Link href="/coach/inventory" className="p-3 rounded-xl hover:bg-white/5 transition-colors">
+            <Link href="/coach/inventory" className="p-3 rounded-xl hover:bg-white/5 transition-smooth">
               <div className={`text-2xl font-black font-condensed flex items-center gap-1.5 ${admin.lowStockCount > 0 ? 'text-red-400' : 'text-white'}`}>
                 {admin.lowStockCount > 0 && <AlertTriangle size={18}/>}{admin.lowStockCount}
               </div>
               <div className="text-white/40 text-xs mt-1 flex items-center gap-1"><Package size={12}/> Low-stock items</div>
             </Link>
-            <Link href="/coach/staff" className="p-3 rounded-xl hover:bg-white/5 transition-colors">
+            <Link href="/coach/staff" className="p-3 rounded-xl hover:bg-white/5 transition-smooth">
               <div className="text-2xl font-black font-condensed text-white">{admin.staffCount}</div>
               <div className="text-white/40 text-xs mt-1 flex items-center gap-1"><ShieldCheck size={12}/> Coaches &amp; admins</div>
             </Link>
@@ -136,7 +136,7 @@ export default function CoachDashboard() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
         {stats.map(({ label, value, icon, href, color }) => (
-          <Link key={label} href={href} className="card-hover p-5 flex items-center justify-between group">
+          <Link key={label} href={href} className="card-glass-hover p-5 flex items-center justify-between group">
             <div>
               <p className="text-white/40 text-sm">{label}</p>
               <p className="text-3xl font-black font-condensed text-white mt-1">{value}</p>
@@ -152,7 +152,7 @@ export default function CoachDashboard() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="card p-5">
+        <div className="card-glass p-5">
           <div className="flex items-center justify-between mb-4">
             <h2 className="section-title">Upcoming Sessions</h2>
             <Link href="/coach/sessions" className="text-teal-400 text-xs hover:underline">View all</Link>
@@ -176,7 +176,7 @@ export default function CoachDashboard() {
           ))}
         </div>
 
-        <div className="card p-5">
+        <div className="card-glass p-5">
           <h2 className="section-title mb-4">Quick Actions</h2>
           <div className="space-y-2">
             {[
@@ -186,7 +186,7 @@ export default function CoachDashboard() {
               { href: '/coach/payments', label: 'Review Payments', sub: `${pendingPayments ?? 0} pending`, icon: <Wallet size={18}/> },
             ].map(({ href, label, sub, icon, primary }) => (
               <Link key={href} href={href}
-                className={`flex items-center gap-3 p-3 rounded-xl transition-all
+                className={`flex items-center gap-3 p-3 rounded-xl transition-smooth
                   ${primary ? 'bg-teal-400/10 border border-teal-400/20 hover:bg-teal-400/20' : 'hover:bg-white/5'}`}>
                 <div className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0
                   ${primary ? 'bg-teal-400/20 text-teal-400' : 'bg-white/5 text-white/50'}`}>
@@ -202,7 +202,7 @@ export default function CoachDashboard() {
           </div>
         </div>
 
-        <div className="card p-5">
+        <div className="card-glass p-5">
           <div className="flex items-center justify-between mb-4">
             <h2 className="section-title">Announcements</h2>
             <Link href="/coach/announcements" className="text-teal-400 text-xs hover:underline">Manage</Link>
@@ -220,7 +220,7 @@ export default function CoachDashboard() {
           ))}
         </div>
 
-        <div className="card p-5">
+        <div className="card-glass p-5">
           <h2 className="section-title mb-4">Recent Check-ins</h2>
           {!recentAttendance?.length ? (
             <p className="text-white/30 text-sm text-center py-6">No recent check-ins</p>

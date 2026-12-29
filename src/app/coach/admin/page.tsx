@@ -107,12 +107,12 @@ export default function SuperAdminPage() {
 
       <div className="flex gap-2 mb-6">
         <button onClick={() => setTab('accounts')}
-          className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-all flex items-center gap-2
+          className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-smooth flex items-center gap-2
             ${tab === 'accounts' ? 'bg-teal-400/10 border-teal-400/30 text-teal-400' : 'border-white/10 text-white/50 hover:text-white'}`}>
           <Users2 size={14}/> Accounts ({users.length})
         </button>
         <button onClick={() => setTab('log')}
-          className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-all flex items-center gap-2
+          className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-smooth flex items-center gap-2
             ${tab === 'log' ? 'bg-teal-400/10 border-teal-400/30 text-teal-400' : 'border-white/10 text-white/50 hover:text-white'}`}>
           <Clock size={14}/> Activity Log
         </button>

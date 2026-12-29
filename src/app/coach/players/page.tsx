@@ -433,7 +433,7 @@ export default function PlayersPage() {
         <div className="flex gap-2">
           {['All', ...visibleCategories].map(cat => (
             <button key={cat} onClick={() => setCategory(cat)}
-              className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-all border
+              className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-smooth border
                 ${category === cat
                   ? 'bg-teal-400/10 border-teal-400/30 text-teal-400'
                   : 'bg-white/5 border-white/10 text-white/50 hover:text-white hover:border-white/20'}`}>
@@ -453,7 +453,7 @@ export default function PlayersPage() {
 
       {/* Bulk action bar — appears once at least one player is selected */}
       {selected.size > 0 && (
-        <div className="card p-3 mb-6 flex flex-wrap items-center gap-3 border border-teal-400/20 bg-teal-400/5">
+        <div className="card-glass p-3 mb-6 flex flex-wrap items-center gap-3 border border-teal-400/20 bg-teal-400/5">
           <span className="text-white text-sm font-semibold">{selected.size} selected</span>
           <button onClick={() => setSelected(new Set())} className="text-white/40 text-xs hover:text-white flex items-center gap-1">
             <X size={12}/> Clear
@@ -586,7 +586,7 @@ export default function PlayersPage() {
       {/* Bulk field update modal */}
       {showBulkUpdate && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="card p-6 w-full max-w-sm">
+          <div className="card-glass p-6 w-full max-w-sm">
             <h2 className="text-white font-bold text-lg mb-4">Bulk Update {selected.size} Player(s)</h2>
             <label className="label">Field</label>
             <select className="input mb-3" value={bulkField}
@@ -616,12 +616,12 @@ export default function PlayersPage() {
       {/* Bulk download progress */}
       {bulkProgress && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="card p-6 w-full max-w-sm text-center">
+          <div className="card-glass p-6 w-full max-w-sm text-center">
             <div className="animate-spin w-8 h-8 border-2 border-teal-400/30 border-t-teal-400 rounded-full mx-auto mb-4"/>
             <p className="text-white font-semibold text-sm">Generating player cards…</p>
             <p className="text-white/40 text-xs mt-1">{bulkProgress.done} of {bulkProgress.total} — please keep this tab open</p>
             <div className="h-1.5 bg-white/10 rounded-full overflow-hidden mt-4">
-              <div className="h-full bg-teal-400 rounded-full transition-all" style={{ width: `${(bulkProgress.done / bulkProgress.total) * 100}%` }}/>
+              <div className="h-full bg-teal-400 rounded-full transition-smooth" style={{ width: `${(bulkProgress.done / bulkProgress.total) * 100}%` }}/>
             </div>
           </div>
         </div>
@@ -630,12 +630,12 @@ export default function PlayersPage() {
       {/* QR verification progress */}
       {qrCheckProgress && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-          <div className="card p-6 w-full max-w-sm text-center">
+          <div className="card-glass p-6 w-full max-w-sm text-center">
             <div className="animate-spin w-8 h-8 border-2 border-teal-400/30 border-t-teal-400 rounded-full mx-auto mb-4"/>
             <p className="text-white font-semibold text-sm">Verifying QR codes…</p>
             <p className="text-white/40 text-xs mt-1">{qrCheckProgress.done} of {qrCheckProgress.total}</p>
             <div className="h-1.5 bg-white/10 rounded-full overflow-hidden mt-4">
-              <div className="h-full bg-teal-400 rounded-full transition-all" style={{ width: `${(qrCheckProgress.done / qrCheckProgress.total) * 100}%` }}/>
+              <div className="h-full bg-teal-400 rounded-full transition-smooth" style={{ width: `${(qrCheckProgress.done / qrCheckProgress.total) * 100}%` }}/>
             </div>
           </div>
         </div>
@@ -644,7 +644,7 @@ export default function PlayersPage() {
       {/* QR verification results */}
       {qrCheckResult && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={() => setQrCheckResult(null)}>
-          <div className="card p-6 w-full max-w-md" onClick={e => e.stopPropagation()}>
+          <div className="card-glass p-6 w-full max-w-md" onClick={e => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-3 mb-4">
               <div className="flex items-center gap-2">
                 {qrCheckResult.bad.length === 0

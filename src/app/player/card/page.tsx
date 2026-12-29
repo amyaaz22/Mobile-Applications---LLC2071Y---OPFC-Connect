@@ -31,7 +31,7 @@ export default function PlayerCardPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
         <div className="flex justify-center"><PlayerCard player={player} stats={latestStats} showDownload/></div>
         <div className="space-y-5">
-          <div className="card p-5">
+          <div className="card-glass p-5">
             <h2 className="section-title mb-4">My Info</h2>
             <div className="space-y-3">
               {[['Name',player.full_name],['DOB',formatDate(player.date_of_birth)],['Age',`${getAge(player.date_of_birth)} years`],['Category',player.category],['Position',player.position],['Code',player.player_code]].map(([l,v])=>(
@@ -43,7 +43,7 @@ export default function PlayerCardPage() {
             </div>
           </div>
           {latestStats && (
-            <div className="card p-5">
+            <div className="card-glass p-5">
               <h2 className="section-title mb-4">Ratings — {latestStats.assessed_month}</h2>
               {(['pac','sho','pas','dri','def','phy'] as const).map(key=>(
                 <div key={key} className="flex items-center gap-3 mb-3">

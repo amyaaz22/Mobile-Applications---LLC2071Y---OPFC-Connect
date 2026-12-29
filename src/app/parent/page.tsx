@@ -82,19 +82,19 @@ export default function ParentDashboard() {
         <div className="lg:col-span-2 space-y-5">
           {player && (
             <div className="grid grid-cols-3 gap-4">
-              <div className="card p-4 text-center">
+              <div className="card-glass p-4 text-center">
                 <div className="text-3xl font-black font-condensed text-teal-400">{attendanceRate}%</div>
                 <div className="text-white/40 text-xs mt-1">Attendance Rate</div>
                 <div className="text-white/20 text-xs">{presentCount}/{totalCount} sessions</div>
               </div>
-              <Link href="/parent/leaderboard" className="card card-hover p-4 text-center">
+              <Link href="/parent/leaderboard" className="card-glass-hover p-4 text-center">
                 <div className="text-3xl font-black font-condensed text-amber-400 flex items-center justify-center gap-1">
                   <Trophy size={20}/>{totalPoints}
                 </div>
                 <div className="text-white/40 text-xs mt-1">Points</div>
                 <div className="text-white/20 text-xs">View leaderboard</div>
               </Link>
-              <Link href="/parent/statement" className="card card-hover p-4 text-center">
+              <Link href="/parent/statement" className="card-glass-hover p-4 text-center">
                 <div className={`text-3xl font-black font-condensed ${payment?.status === 'paid' ? 'text-green-400' : 'text-amber-400'}`}>
                   {payment?.status === 'paid' ? '✓' : '!'}
                 </div>
@@ -106,7 +106,7 @@ export default function ParentDashboard() {
             </div>
           )}
 
-          <div className="card p-5">
+          <div className="card-glass p-5">
             <div className="flex items-center justify-between mb-4">
               <h2 className="section-title">Upcoming Training</h2>
               <Link href="/parent/schedule" className="text-teal-400 text-xs hover:underline">View all</Link>
@@ -128,7 +128,7 @@ export default function ParentDashboard() {
             ))}
           </div>
 
-          <div className="card p-5">
+          <div className="card-glass p-5">
             <h2 className="section-title mb-4">Club Announcements</h2>
             {!announcements?.length ? (
               <p className="text-white/30 text-sm text-center py-4">No announcements</p>

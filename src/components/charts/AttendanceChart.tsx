@@ -8,7 +8,7 @@ interface AttendanceChartProps {
 const CustomTooltip = ({ active, payload, label }: any) => {
   if (active && payload?.length) {
     return (
-      <div className="bg-[#112233] border border-white/10 rounded-xl px-3 py-2 text-sm">
+      <div className="card-glass px-3 py-2 text-sm">
         <p className="text-white font-bold">{label}</p>
         <p className="text-teal-400">{payload[0]?.value}% attendance</p>
         <p className="text-white/40 text-xs">{payload[0]?.payload?.present}/{payload[0]?.payload?.total} sessions</p>

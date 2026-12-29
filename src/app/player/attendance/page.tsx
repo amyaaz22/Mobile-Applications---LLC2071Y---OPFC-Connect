@@ -46,10 +46,10 @@ export default function PlayerAttendancePage() {
       <h1 className="page-title mb-6">My Attendance</h1>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
         {[['Total',total,'text-white'],['Present',present,'text-green-400'],['Absent',absent,'text-red-400'],['Rate',`${rate}%`,rate>=80?'text-teal-400':rate>=60?'text-amber-400':'text-red-400']].map(([l,v,c])=>(
-          <div key={l as string} className="card p-4 text-center"><div className={`text-2xl font-black font-condensed ${c}`}>{v}</div><div className="text-white/40 text-xs mt-1">{l}</div></div>
+          <div key={l as string} className="card-glass p-4 text-center"><div className={`text-2xl font-black font-condensed ${c}`}>{v}</div><div className="text-white/40 text-xs mt-1">{l}</div></div>
         ))}
       </div>
-      {chartData.length > 0 && <div className="card p-5 mb-6"><h2 className="section-title mb-4">Monthly</h2><AttendanceChart data={chartData}/></div>}
+      {chartData.length > 0 && <div className="card-glass p-5 mb-6"><h2 className="section-title mb-4">Monthly</h2><AttendanceChart data={chartData}/></div>}
       <div className="card overflow-hidden">
         <div className="p-4 border-b border-white/5"><h2 className="text-white font-bold text-sm">History</h2></div>
         {!records?.length ? <div className="p-8 text-center text-white/30 text-sm">No records yet</div> : (

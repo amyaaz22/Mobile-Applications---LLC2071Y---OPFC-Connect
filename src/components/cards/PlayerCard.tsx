@@ -26,7 +26,7 @@ function StatBar({ label, value }: { label: string; value: number }) {
       <span className="text-[10px] font-bold text-white/40 w-7 flex-shrink-0">{label}</span>
       <div className="stat-bar flex-1">
         <div
-          className={`h-full rounded-full transition-all ${statBarColor(value)}`}
+          className={`h-full rounded-full transition-smooth ${statBarColor(value)}`}
           style={{ width: `${value}%` }}
         />
       </div>

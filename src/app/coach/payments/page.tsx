@@ -71,7 +71,7 @@ function RecordPaymentModal({ players, entryFee, feeFor, methods, onClose, onSav
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4">
-      <div className="card w-full sm:max-w-md rounded-b-none sm:rounded-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div className="card-glass w-full sm:max-w-md rounded-b-none sm:rounded-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between">
           <h2 className="text-white font-bold text-lg">Record Payment</h2>
           <button onClick={onClose} className="text-white/40 hover:text-white p-1"><X size={18}/></button>
@@ -305,19 +305,19 @@ export default function PaymentsPage() {
 
       {/* Summary */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 my-6">
-        <div className="card p-4 text-center">
+        <div className="card-glass p-4 text-center">
           <div className="text-2xl font-black font-condensed text-green-400">{paid}</div>
           <div className="text-white/40 text-xs mt-1">Paid this month</div>
         </div>
-        <div className="card p-4 text-center">
+        <div className="card-glass p-4 text-center">
           <div className="text-2xl font-black font-condensed text-amber-400">{pending}</div>
           <div className="text-white/40 text-xs mt-1">Pending this month</div>
         </div>
-        <div className="card p-4 text-center">
+        <div className="card-glass p-4 text-center">
           <div className="text-2xl font-black font-condensed text-red-400/80">{entriesOutstanding}</div>
           <div className="text-white/40 text-xs mt-1">Entry fees outstanding</div>
         </div>
-        <div className="card p-4 text-center">
+        <div className="card-glass p-4 text-center">
           <div className="text-2xl font-black font-condensed text-teal-400">Rs {totalCollected.toLocaleString()}</div>
           <div className="text-white/40 text-xs mt-1">Total collected</div>
         </div>
@@ -326,12 +326,12 @@ export default function PaymentsPage() {
       {/* Tabs */}
       <div className="flex gap-2 mb-4">
         <button onClick={() => setTab('grid')}
-          className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-all flex items-center gap-2
+          className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-smooth flex items-center gap-2
             ${tab === 'grid' ? 'bg-teal-400/10 border-teal-400/30 text-teal-400' : 'border-white/10 text-white/50 hover:text-white'}`}>
           <Wallet size={14}/> By Player
         </button>
         <button onClick={() => setTab('ledger')}
-          className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-all flex items-center gap-2
+          className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-smooth flex items-center gap-2
             ${tab === 'ledger' ? 'bg-teal-400/10 border-teal-400/30 text-teal-400' : 'border-white/10 text-white/50 hover:text-white'}`}>
           <Receipt size={14}/> All Payments
         </button>

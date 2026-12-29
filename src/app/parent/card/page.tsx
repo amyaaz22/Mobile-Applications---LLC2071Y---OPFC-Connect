@@ -94,7 +94,7 @@ export default function ParentCardPage() {
       </div>
 
       {/* Player info */}
-      <div className="card p-5 mt-8">
+      <div className="card-glass p-5 mt-8">
         <h2 className="section-title mb-4">Player Info</h2>
         <div className="grid grid-cols-2 gap-3">
           {[

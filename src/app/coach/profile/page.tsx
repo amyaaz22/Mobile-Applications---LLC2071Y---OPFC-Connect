@@ -60,7 +60,7 @@ export default function CoachProfilePage() {
       <h1 className="page-title mb-6">Profile & Settings</h1>
 
       {/* Avatar */}
-      <div className="card p-6 mb-5 flex items-center gap-5">
+      <div className="card-glass p-6 mb-5 flex items-center gap-5">
         <div className="w-20 h-20 rounded-2xl bg-teal-400/10 border border-teal-400/20 flex items-center justify-center flex-shrink-0">
           <span className="text-teal-400 font-black text-3xl font-condensed">{name[0]?.toUpperCase()}</span>
         </div>
@@ -81,7 +81,7 @@ export default function CoachProfilePage() {
           { label: 'Sessions', value: stats.sessions },
           { label: 'Posts', value: stats.announcements },
         ].map(({ label, value }) => (
-          <div key={label} className="card p-4 text-center">
+          <div key={label} className="card-glass p-4 text-center">
             <div className="text-2xl font-black font-condensed text-teal-400">{value}</div>
             <div className="text-white/40 text-xs mt-1">{label}</div>
           </div>
@@ -106,7 +106,7 @@ export default function CoachProfilePage() {
       </form>
 
       {/* Club info */}
-      <div className="card p-5 mb-5">
+      <div className="card-glass p-5 mb-5">
         <h2 className="section-title mb-3">Club Information</h2>
         <div className="space-y-2">
           {[
@@ -125,7 +125,7 @@ export default function CoachProfilePage() {
 
       {/* Logout */}
       <button onClick={handleLogout}
-        className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-red-500/20 text-red-400 hover:bg-red-500/10 transition-all">
+        className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-red-500/20 text-red-400 hover:bg-red-500/10 transition-smooth">
         <LogOut size={16}/> Sign Out
       </button>
     </div>
