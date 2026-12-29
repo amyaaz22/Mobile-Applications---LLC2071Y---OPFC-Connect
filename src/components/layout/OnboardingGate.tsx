@@ -23,6 +23,19 @@ function isIOS() {
   return /iphone|ipad|ipod/i.test(navigator.userAgent)
 }
 
+// Fades/slides a step panel in whenever `step` changes, using the shared
+// `.transition-smooth` timing token — keeps the two-step wizard feeling like
+// one continuous flow instead of an instant, jarring swap.
+function useStepEnter(step: 1 | 2) {
+  const [entered, setEntered] = useState(false)
+  useEffect(() => {
+    setEntered(false)
+    const id = requestAnimationFrame(() => setEntered(true))
+    return () => cancelAnimationFrame(id)
+  }, [step])
+  return entered
+}
+
 export default function OnboardingGate({ children }: { children: React.ReactNode }) {
   const { isInstallable, installApp } = usePWA()
   const [ready, setReady] = useState(false)
@@ -30,13 +43,21 @@ export default function OnboardingGate({ children }: { children: React.ReactNode
   const [step, setStep] = useState<1 | 2>(1)
   const [installDone, setInstallDone] = useState(false)
   const [notifStatus, setNotifStatus] = useState<'default' | 'granted' | 'denied' | 'unsupported'>('default')
+  const [alreadyAnswered, setAlreadyAnswered] = useState(false)
+  const entered = useStepEnter(step)
 
   useEffect(() => {
     let alreadyOnboarded = false
     try { alreadyOnboarded = localStorage.getItem(STORAGE_KEY) === '1' } catch { /* private browsing */ }
     const standalone = isStandalone()
     if (standalone) setInstallDone(true)
-    setNotifStatus(typeof window !== 'undefined' && 'Notification' in window ? Notification.permission as any : 'unsupported')
+    const currentPermission = typeof window !== 'undefined' && 'Notification' in window ? Notification.permission : 'unsupported'
+    setNotifStatus(currentPermission as any)
+    // If the browser already has a settled answer (granted/denied from a
+    // previous visit, another page, or a browser-level site setting) before
+    // this gate ever asked, flag it so the copy can explain *why* no native
+    // prompt is showing instead of silently skipping straight to "Continue".
+    setAlreadyAnswered(currentPermission === 'granted' || currentPermission === 'denied')
     setShow(!alreadyOnboarded && !standalone)
     setReady(true)
   }, [])
@@ -73,45 +94,47 @@ export default function OnboardingGate({ children }: { children: React.ReactNode
           <p className="text-white/40 text-sm mt-1">Two quick steps before you continue</p>
         </div>
 
-        <div className="flex gap-2 mb-5">
+        <div className="glass-subtle rounded-xl flex gap-2 p-1.5 mb-5">
           {['Install App', 'Notifications'].map((label, i) => (
-            <div key={i} className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold text-center border transition-all
+            <div key={i} className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold text-center border transition-smooth transition-all
               ${step === i + 1 ? 'bg-teal-400/10 border-teal-400/30 text-teal-400'
                 : step > i + 1 ? 'bg-green-500/10 border-green-500/20 text-green-400'
-                : 'border-white/10 text-white/30'}`}>
+                : 'border-transparent text-white/30'}`}>
               {step > i + 1 ? '✓ ' : `${i + 1}. `}{label}
             </div>
           ))}
         </div>
 
         {step === 1 && (
-          <div className="card p-6 text-center">
+          <div className={`glass rounded-2xl p-6 text-center transition-smooth transition-all
+            ${entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`}>
             <div className="w-14 h-14 rounded-2xl bg-teal-400/10 border border-teal-400/20 flex items-center justify-center mx-auto mb-4">
               <Download className="text-teal-400" size={26}/>
             </div>
             <h2 className="text-white font-bold text-lg mb-2">Install OPFC Connect</h2>
             <p className="text-white/50 text-sm mb-5">
-              Add the app to your home screen for one-tap access, offline attendance scanning, and a faster experience.
+              Add the app to your home screen for one-tap access, offline attendance scanning at the field, and a faster experience overall.
             </p>
 
             {installDone ? (
               <div className="flex items-center justify-center gap-2 text-green-400 text-sm font-medium mb-5">
-                <CheckCircle2 size={16}/> Ready to go
+                <CheckCircle2 size={16}/> Installed — you're all set
               </div>
             ) : isInstallable ? (
               <button onClick={handleInstall} className="btn-primary w-full mb-5 flex items-center justify-center gap-2">
                 <Download size={16}/> Install Now
               </button>
             ) : isIOS() ? (
-              <div className="text-left bg-white/5 rounded-xl p-4 mb-5 space-y-2">
+              <div className="text-left glass-subtle rounded-xl p-4 mb-5 space-y-2">
                 <p className="text-white/70 text-xs flex items-center gap-2">
                   <Share size={14} className="text-teal-400 flex-shrink-0"/> 1. Tap the <b className="text-white">Share</b> icon in Safari
                 </p>
                 <p className="text-white/70 text-xs">2. Scroll down and tap <b className="text-white">Add to Home Screen</b></p>
               </div>
             ) : (
-              <div className="text-left bg-white/5 rounded-xl p-4 mb-5">
+              <div className="text-left glass-subtle rounded-xl p-4 mb-5 space-y-1">
                 <p className="text-white/70 text-xs">Open your browser menu and choose <b className="text-white">Install app</b> (or <b className="text-white">Add to Home Screen</b>).</p>
+                <p className="text-white/30 text-xs">Already installed on this device? Just continue below.</p>
               </div>
             )}
 
@@ -123,7 +146,8 @@ export default function OnboardingGate({ children }: { children: React.ReactNode
         )}
 
         {step === 2 && (
-          <div className="card p-6 text-center">
+          <div className={`glass rounded-2xl p-6 text-center transition-smooth transition-all
+            ${entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`}>
             <div className="w-14 h-14 rounded-2xl bg-teal-400/10 border border-teal-400/20 flex items-center justify-center mx-auto mb-4">
               <Bell className="text-teal-400" size={26}/>
             </div>
@@ -134,16 +158,18 @@ export default function OnboardingGate({ children }: { children: React.ReactNode
 
             {notifStatus === 'granted' && (
               <div className="flex items-center justify-center gap-2 text-green-400 text-sm font-medium mb-5">
-                <CheckCircle2 size={16}/> Notifications enabled
+                <CheckCircle2 size={16}/> {alreadyAnswered ? 'Already enabled on this browser' : 'Notifications enabled'}
               </div>
             )}
             {notifStatus === 'denied' && (
               <p className="text-amber-300/70 text-xs mb-5">
-                Notifications are blocked — you can turn them on later from your browser's site settings.
+                {alreadyAnswered
+                  ? "You've previously blocked notifications for this site, so there's nothing to confirm here — you can still continue, and turn them on anytime from your browser's site settings."
+                  : "Notifications are blocked — you can turn them on later from your browser's site settings."}
               </p>
             )}
             {notifStatus === 'unsupported' && (
-              <p className="text-white/30 text-xs mb-5">Notifications aren't supported in this browser.</p>
+              <p className="text-white/30 text-xs mb-5">Notifications aren't supported in this browser — you can continue without them.</p>
             )}
 
             {notifStatus === 'default' ? (
