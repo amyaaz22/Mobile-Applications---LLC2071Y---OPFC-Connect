@@ -2,6 +2,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { CheckCircle, XCircle, Wifi, WifiOff } from 'lucide-react'
+import Logo from '@/components/Logo'
 
 interface CheckIn {
   name: string
@@ -101,9 +102,7 @@ export default function LiveScanner() {
     <div className="min-h-screen flex flex-col items-center p-4 pt-6" style={{ background: '#0D1B2A', maxWidth: 480, margin: '0 auto' }}>
       <div className="w-full flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-teal-400 flex items-center justify-center">
-            <span style={{ color: '#0D1B2A', fontWeight: 900, fontSize: 8 }}>OPFC</span>
-          </div>
+          <Logo size={32} />
           <div>
             <p className="text-white font-bold text-sm">{session.title}</p>
             <p className="text-white/30 text-xs">{new Date(session.date).toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' })}</p>

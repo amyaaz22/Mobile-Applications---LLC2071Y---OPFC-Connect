@@ -71,6 +71,30 @@
   .section-title {
     @apply text-xs font-bold uppercase tracking-widest text-teal-400;
   }
+
+  /* Glassmorphism layer — translucent, blurred panels for chrome that sits
+     over content (nav, modals, headers), kept separate from the opaque
+     `.card` family above so existing cards aren't affected. Two strengths:
+     `.glass` for anything over a busy/scrolling background that still
+     needs to read clearly, `.glass-subtle` for chrome that should feel
+     present but not compete (e.g. a nav rail). */
+  .glass {
+    @apply bg-white/[0.06] backdrop-blur-xl border border-white/10 shadow-lg shadow-black/20;
+  }
+  .glass-subtle {
+    @apply bg-white/[0.03] backdrop-blur-md border border-white/5;
+  }
+  .glass-strong {
+    @apply bg-[#0D1B2A]/80 backdrop-blur-xl border border-white/10 shadow-xl shadow-black/30;
+  }
+
+  /* One animation speed/feel for the whole app — swap `transition-all` for
+     this so hovers, active states and panel entrances all move the same
+     way instead of each page inventing its own timing. */
+  .transition-smooth {
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
 }
 
 /* Scrollbar */

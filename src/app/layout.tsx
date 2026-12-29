@@ -7,7 +7,17 @@ export const metadata: Metadata = {
   title: 'OPFC Connect',
   description: 'Oasis Pailles Football Club — Academy Management System',
   manifest: '/manifest.json',
-  icons: { icon: '/favicon.ico', apple: '/icon-192.png' },
+  // No favicon.ico in /public — that reference 404'd silently in every
+  // browser tab. The two PNGs already exist and Next's metadata API
+  // accepts PNG favicons directly, so point at those instead of adding a
+  // redundant .ico.
+  icons: {
+    icon: [
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: '/icon-192.png',
+  },
 }
 
 export const viewport: Viewport = {
