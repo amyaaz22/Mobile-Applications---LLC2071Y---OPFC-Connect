@@ -172,12 +172,12 @@ export default function InventoryPage() {
       </div>
 
       <div className="grid grid-cols-2 gap-4 mb-6">
-        <div className="card p-4 text-center">
+        <div className="card-glass p-4 text-center">
           <div className="text-2xl font-black font-condensed text-white">{items.length}</div>
           <div className="text-white/40 text-xs mt-1">Items tracked</div>
         </div>
         <button onClick={() => setLowStockOnly(v => !v)}
-          className={`card p-4 text-center transition-all ${lowStockOnly ? 'border-amber-400/40 bg-amber-400/5' : ''}`}>
+          className={`card p-4 text-center transition-smooth ${lowStockOnly ? 'border-amber-400/40 bg-amber-400/5' : ''}`}>
           <div className="text-2xl font-black font-condensed text-amber-400 flex items-center justify-center gap-1.5">
             {lowStockCount > 0 && <AlertTriangle size={18}/>}{lowStockCount}
           </div>
@@ -188,7 +188,7 @@ export default function InventoryPage() {
       <div className="flex gap-2 mb-4 flex-wrap">
         {['All', ...CATEGORIES].map(c => (
           <button key={c} onClick={() => setCategoryFilter(c)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-smooth
               ${categoryFilter === c ? 'bg-teal-400/10 border-teal-400/30 text-teal-400' : 'border-white/10 text-white/50 hover:text-white'}`}>
             {c}
           </button>

@@ -70,7 +70,7 @@ export default function DrillsPage() {
           <div className="animate-spin w-6 h-6 border-2 border-teal-400/30 border-t-teal-400 rounded-full"/>Loading…
         </div>
       ) : sheets.length === 0 ? (
-        <div className="card p-12 text-center text-white/30">
+        <div className="card-glass p-12 text-center text-white/30">
           <ClipboardList size={40} className="mx-auto mb-3 opacity-30"/>
           <p className="mb-4">No field sheets yet</p>
           <Link href="/coach/drills/new" className="btn-primary text-sm">Create Your First Sheet</Link>
@@ -78,7 +78,7 @@ export default function DrillsPage() {
       ) : (
         <div className="space-y-2">
           {sheets.map(s => (
-            <div key={s.id} className="card p-4 flex items-center gap-3">
+            <div key={s.id} className="card-glass-hover p-4 flex items-center gap-3">
               <Link href={`/coach/drills/${s.id}`} className="flex-1 min-w-0">
                 <p className="text-white font-semibold text-sm truncate">{s.title}</p>
                 <div className="flex items-center gap-2 mt-1 flex-wrap">

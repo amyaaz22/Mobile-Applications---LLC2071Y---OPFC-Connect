@@ -150,11 +150,11 @@ export default function ExpensesPage() {
       </div>
 
       <div className="grid grid-cols-2 gap-4 mb-6">
-        <div className="card p-4 text-center">
+        <div className="card-glass p-4 text-center">
           <div className="text-2xl font-black font-condensed text-amber-400">Rs {totalThisMonth.toLocaleString()}</div>
           <div className="text-white/40 text-xs mt-1">This month</div>
         </div>
-        <div className="card p-4 text-center">
+        <div className="card-glass p-4 text-center">
           <div className="text-2xl font-black font-condensed text-white">Rs {totalAllTime.toLocaleString()}</div>
           <div className="text-white/40 text-xs mt-1">All time</div>
         </div>
@@ -208,7 +208,7 @@ export default function ExpensesPage() {
       <div className="flex gap-2 mb-4 flex-wrap">
         {['All', ...CATEGORIES].map(c => (
           <button key={c} onClick={() => setCategoryFilter(c)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-smooth
               ${categoryFilter === c ? 'bg-teal-400/10 border-teal-400/30 text-teal-400' : 'border-white/10 text-white/50 hover:text-white'}`}>
             {c}
           </button>

@@ -23,23 +23,24 @@
     @apply bg-[#112233] border border-white/5 rounded-xl;
   }
   .card-hover {
-    @apply card transition-all hover:border-teal-400/30 hover:shadow-lg hover:shadow-teal-400/5;
+    @apply card transition-all duration-[180ms] ease-[cubic-bezier(0.4,0,0.2,1)]
+    hover:border-teal-400/30 hover:shadow-lg hover:shadow-teal-400/5 hover:-translate-y-0.5;
   }
   .btn-primary {
     @apply bg-teal-400 text-navy-900 font-bold py-2.5 px-5 rounded-xl
-    hover:bg-teal-300 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed;
+    hover:bg-teal-300 active:scale-95 transition-all duration-[180ms] ease-[cubic-bezier(0.4,0,0.2,1)] disabled:opacity-50 disabled:cursor-not-allowed;
   }
   .btn-secondary {
     @apply bg-white/5 border border-white/10 text-white font-medium py-2.5 px-5 rounded-xl
-    hover:bg-white/10 active:scale-95 transition-all;
+    hover:bg-white/10 active:scale-95 transition-all duration-[180ms] ease-[cubic-bezier(0.4,0,0.2,1)];
   }
   .btn-danger {
     @apply bg-red-500/20 border border-red-500/30 text-red-300 font-medium py-2.5 px-5 rounded-xl
-    hover:bg-red-500/30 active:scale-95 transition-all;
+    hover:bg-red-500/30 active:scale-95 transition-all duration-[180ms] ease-[cubic-bezier(0.4,0,0.2,1)];
   }
   .input {
     @apply bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30
-    focus:outline-none focus:border-teal-400/50 focus:ring-1 focus:ring-teal-400/30 transition-all w-full;
+    focus:outline-none focus:border-teal-400/50 focus:ring-1 focus:ring-teal-400/30 transition-all duration-[180ms] ease-[cubic-bezier(0.4,0,0.2,1)] w-full;
     color-scheme: dark;
   }
   /* Native <option> popups ignore color-scheme in some browsers and fall back
@@ -86,6 +87,26 @@
   }
   .glass-strong {
     @apply bg-[#0D1B2A]/80 backdrop-blur-xl border border-white/10 shadow-xl shadow-black/30;
+  }
+
+  /* Glass variants of `.card` for dashboard surfaces — same rounded-xl shape
+     and navy/teal palette as `.card`, but a translucent, blurred panel
+     instead of `.card`'s flat opaque fill, for a layered "glassmorphism"
+     feel on hero/summary panels. Never replaces `.card` itself (used in
+     dozens of places) — opt in per-panel with this class instead. Text
+     contrast is kept identical to `.card` (still white/white-70/etc) so
+     nothing gets harder to read in bright sunlight on a phone. */
+  .card-glass {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/10 rounded-xl shadow-lg shadow-black/10;
+  }
+  .card-glass-hover {
+    @apply card-glass transition-smooth
+    hover:bg-white/[0.07] hover:border-teal-400/30 hover:shadow-xl hover:shadow-teal-400/10 hover:-translate-y-0.5;
+  }
+  /* A glass stat tile — for small KPI/number panels inside a dashboard
+     header row (active players, pending fees, club balance, …). */
+  .stat-tile-glass {
+    @apply card-glass-hover p-4 flex items-center justify-between;
   }
 
   /* One animation speed/feel for the whole app — swap `transition-all` for

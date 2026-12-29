@@ -63,7 +63,7 @@ export default function SessionsPage() {
       <div className="flex gap-2 mb-6">
         {(['upcoming', 'past'] as const).map(t => (
           <button key={t} onClick={() => setTab(t)}
-            className={`px-5 py-2 rounded-xl text-sm font-semibold transition-all capitalize
+            className={`px-5 py-2 rounded-xl text-sm font-semibold transition-smooth capitalize
               ${tab === t ? 'bg-teal-400/10 border border-teal-400/30 text-teal-400' : 'text-white/40 hover:text-white'}`}>
             {t}
           </button>
@@ -76,7 +76,7 @@ export default function SessionsPage() {
           Loading…
         </div>
       ) : sessions.length === 0 ? (
-        <div className="card p-12 text-center text-white/30">
+        <div className="card-glass p-12 text-center text-white/30">
           <CalendarDays size={40} className="mx-auto mb-3 opacity-30"/>
           <p>{tab === 'upcoming' ? 'No upcoming sessions' : 'No past sessions'}</p>
           {tab === 'upcoming' && (
@@ -88,7 +88,7 @@ export default function SessionsPage() {
       ) : (
         <div className="space-y-3">
           {sessions.map(s => (
-            <div key={s.id} className="card-hover p-5">
+            <div key={s.id} className="card-glass-hover p-5">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-start gap-4">
                   {/* Date block */}
@@ -129,7 +129,7 @@ export default function SessionsPage() {
                     Details
                   </Link>
                   <button onClick={() => toggleSessionStatus(s.id, s.status ?? 'upcoming')}
-                    className={`flex items-center gap-1.5 text-xs py-1.5 px-3 rounded-xl border transition-all
+                    className={`flex items-center gap-1.5 text-xs py-1.5 px-3 rounded-xl border transition-smooth
                       ${s.status === 'done'
                         ? 'border-amber-500/30 text-amber-400 hover:bg-amber-400/10'
                         : 'border-green-500/30 text-green-400 hover:bg-green-400/10'}`}>

@@ -393,7 +393,7 @@ export default function ImportPlayersPage() {
       {/* Upload area */}
       {rows.length === 0 && (
         <div
-          className="border-2 border-dashed border-white/10 rounded-2xl p-12 text-center cursor-pointer hover:border-teal-400/30 hover:bg-teal-400/3 transition-all"
+          className="border-2 border-dashed border-white/10 rounded-2xl p-12 text-center cursor-pointer hover:border-teal-400/30 hover:bg-teal-400/3 transition-smooth"
           onClick={() => fileRef.current?.click()}>
           <FileSpreadsheet size={48} className="mx-auto mb-4 text-teal-400/40"/>
           <p className="text-white font-semibold mb-1">Click to upload your Excel file</p>
@@ -480,12 +480,12 @@ export default function ImportPlayersPage() {
       {done && (
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
-            <div className="card p-5 text-center border-green-500/20">
+            <div className="card-glass p-5 text-center border-green-500/20">
               <CheckCircle size={32} className="text-green-400 mx-auto mb-2"/>
               <div className="text-3xl font-black font-condensed text-green-400">{results.success}</div>
               <div className="text-white/40 text-sm mt-1">Players imported</div>
             </div>
-            <div className="card p-5 text-center border-red-500/20">
+            <div className="card-glass p-5 text-center border-red-500/20">
               <XCircle size={32} className="text-red-400/60 mx-auto mb-2"/>
               <div className="text-3xl font-black font-condensed text-red-400">{results.failed}</div>
               <div className="text-white/40 text-sm mt-1">Failed</div>

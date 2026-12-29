@@ -14,7 +14,7 @@ import { usePermissionGuard } from '@/hooks/usePermissionGuard'
 const ChartTooltip = ({ active, payload, label }: any) => {
   if (!active || !payload?.length) return null
   return (
-    <div className="bg-[#112233] border border-white/10 rounded-xl px-3 py-2 text-sm shadow-xl">
+    <div className="card-glass px-3 py-2 text-sm">
       {label && <p className="text-white/50 text-xs mb-1">{label}</p>}
       {payload.map((p: any, i: number) => (
         <p key={i} style={{ color: p.color ?? '#4EC6C6' }} className="font-semibold">
@@ -30,7 +30,7 @@ const SectionTitle = ({ children }: { children: React.ReactNode }) => (
 )
 
 const StatCard = ({ label, value, sub, icon, color }: any) => (
-  <div className="card p-5 flex items-center justify-between">
+  <div className="card-glass-hover p-5 flex items-center justify-between">
     <div>
       <p className="text-white/40 text-sm">{label}</p>
       <p className="text-3xl font-black font-condensed text-white mt-1">{value}</p>
@@ -300,7 +300,7 @@ export default function AnalyticsDashboard() {
           </ResponsiveContainer>
         </div>
 
-        <div className="card p-5">
+        <div className="card-glass p-5">
           <SectionTitle>Players by Category</SectionTitle>
           <ResponsiveContainer width="100%" height={200}>
             <BarChart data={categoryData} layout="vertical">
@@ -335,7 +335,7 @@ export default function AnalyticsDashboard() {
           </ResponsiveContainer>
         </div>
 
-        <div className="card p-5">
+        <div className="card-glass p-5">
           <SectionTitle>This Month's Fees</SectionTitle>
           <ResponsiveContainer width="100%" height={160}>
             <PieChart>
@@ -362,7 +362,7 @@ export default function AnalyticsDashboard() {
 
       {/* Row 3: Day heatmap + Category attendance comparison */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-        <div className="card p-5">
+        <div className="card-glass p-5">
           <SectionTitle>Attendance by Day of Week</SectionTitle>
           {heatmapData.length === 0 ? (
             <p className="text-white/30 text-sm text-center py-8">No attendance data yet</p>
@@ -378,7 +378,7 @@ export default function AnalyticsDashboard() {
           )}
         </div>
 
-        <div className="card p-5">
+        <div className="card-glass p-5">
           <SectionTitle>Attendance Rate by Category</SectionTitle>
           {categoryAttendance.length === 0 ? (
             <p className="text-white/30 text-sm text-center py-8">No data yet</p>
@@ -392,7 +392,7 @@ export default function AnalyticsDashboard() {
                   </div>
                   <div className="h-2.5 bg-white/10 rounded-full overflow-hidden">
                     <div
-                      className="h-full rounded-full transition-all"
+                      className="h-full rounded-full transition-smooth"
                       style={{
                         width: `${cat.rate}%`,
                         background: categoryColorFor(cat.category)
@@ -408,7 +408,7 @@ export default function AnalyticsDashboard() {
 
       {/* Row 4: Top attenders + Recent activity */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-        <div className="card p-5">
+        <div className="card-glass p-5">
           <SectionTitle>🏆 Top Attenders</SectionTitle>
           {topAttenders.length === 0 ? (
             <p className="text-white/30 text-sm text-center py-8">No attendance data yet</p>
@@ -436,7 +436,7 @@ export default function AnalyticsDashboard() {
           )}
         </div>
 
-        <div className="card p-5">
+        <div className="card-glass p-5">
           <SectionTitle>Recent Activity</SectionTitle>
           {recentActivity.length === 0 ? (
             <p className="text-white/30 text-sm text-center py-8">No recent activity</p>
@@ -463,7 +463,7 @@ export default function AnalyticsDashboard() {
 
       {/* Row 5: Session type breakdown */}
       {sessionTypeData.length > 0 && (
-        <div className="card p-5">
+        <div className="card-glass p-5">
           <SectionTitle>Sessions by Type</SectionTitle>
           <div className="flex gap-6">
             {sessionTypeData.map((s: any) => (

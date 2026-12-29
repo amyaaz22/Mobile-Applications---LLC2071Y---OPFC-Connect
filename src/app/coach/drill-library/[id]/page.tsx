@@ -192,7 +192,7 @@ export default function DrillDetailPage() {
             <div className="flex gap-2 flex-wrap">
               {['All', ...categories].map(cat => (
                 <button key={cat} type="button" onClick={() => toggleCategory(cat)}
-                  className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all border
+                  className={`px-4 py-2 rounded-xl text-sm font-semibold transition-smooth border
                     ${form.categories.includes(cat)
                       ? 'bg-teal-400/10 border-teal-400/30 text-teal-400'
                       : 'bg-white/5 border-white/10 text-white/50 hover:text-white hover:border-white/20'}`}>

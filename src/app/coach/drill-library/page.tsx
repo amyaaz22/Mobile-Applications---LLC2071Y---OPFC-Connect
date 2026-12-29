@@ -89,7 +89,7 @@ export default function DrillLibraryPage() {
         <div className="flex gap-2 flex-wrap">
           {['All', ...categories].map(cat => (
             <button key={cat} onClick={() => setCategory(cat)}
-              className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-all border
+              className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-smooth border
                 ${category === cat
                   ? 'bg-teal-400/10 border-teal-400/30 text-teal-400'
                   : 'bg-white/5 border-white/10 text-white/50 hover:text-white hover:border-white/20'}`}>
@@ -102,7 +102,7 @@ export default function DrillLibraryPage() {
       <div className="flex gap-2 mb-6">
         {(['all', 'published', 'draft'] as const).map(s => (
           <button key={s} onClick={() => setStatusFilter(s)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all border
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-smooth border
               ${statusFilter === s
                 ? 'bg-teal-400/10 border-teal-400/30 text-teal-400'
                 : 'bg-white/5 border-white/10 text-white/40 hover:text-white hover:border-white/20'}`}>
@@ -116,7 +116,7 @@ export default function DrillLibraryPage() {
           <div className="animate-spin w-6 h-6 border-2 border-teal-400/30 border-t-teal-400 rounded-full"/>Loading…
         </div>
       ) : filtered.length === 0 ? (
-        <div className="card p-12 text-center text-white/30">
+        <div className="card-glass p-12 text-center text-white/30">
           <BookOpen size={40} className="mx-auto mb-3 opacity-30"/>
           <p className="mb-4">{drills.length === 0 ? 'No drills yet' : 'No drills match your filters'}</p>
           {drills.length === 0 && <Link href="/coach/drill-library/new" className="btn-primary text-sm">Add Your First Drill</Link>}
@@ -124,7 +124,7 @@ export default function DrillLibraryPage() {
       ) : (
         <div className="grid sm:grid-cols-2 gap-3">
           {filtered.map(d => (
-            <div key={d.id} className="card p-4">
+            <div key={d.id} className="card-glass-hover p-4">
               <div className="flex items-start justify-between gap-2 mb-2">
                 <Link href={`/coach/drill-library/${d.id}`} className="min-w-0">
                   <p className="text-white font-semibold text-sm truncate">{d.name}</p>

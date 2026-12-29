@@ -189,7 +189,7 @@ export default function RegistrationsPage() {
       <div className="flex gap-2 mb-6">
         {(['pending', 'approved', 'rejected'] as const).map(t => (
           <button key={t} onClick={() => setTab(t)}
-            className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold text-center border transition-all capitalize
+            className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold text-center border transition-smooth capitalize
               ${tab === t ? 'bg-teal-400/10 border-teal-400/30 text-teal-400' : 'border-white/10 text-white/40 hover:text-white/70'}`}>
             {t}{t === 'pending' && pendingCount > 0 ? ` (${pendingCount})` : ''}
           </button>
@@ -197,14 +197,14 @@ export default function RegistrationsPage() {
       </div>
 
       {grouped.length === 0 && (
-        <div className="card p-8 text-center text-white/30">
+        <div className="card-glass p-8 text-center text-white/30">
           No {tab} registrations.
         </div>
       )}
 
       <div className="space-y-5">
         {grouped.map(({ application, kids }) => (
-          <div key={application.id} className="card p-5">
+          <div key={application.id} className="card-glass p-5">
             <div className="flex flex-wrap items-start justify-between gap-3 mb-4 pb-4 border-b border-white/5">
               <div>
                 <p className="text-white font-bold text-sm">{application.guardian_name} <span className="text-white/30 font-normal">· {application.relationship}</span></p>
@@ -240,7 +240,7 @@ export default function RegistrationsPage() {
                     {tab === 'pending' && (
                       <div className="flex items-center gap-2 flex-shrink-0">
                         <button onClick={() => deleteChild(child)} title="Delete"
-                          className="p-2 rounded-lg text-white/30 hover:text-red-400 hover:bg-red-400/10 transition-all">
+                          className="p-2 rounded-lg text-white/30 hover:text-red-400 hover:bg-red-400/10 transition-smooth">
                           <Trash2 size={15}/>
                         </button>
                         <button onClick={() => expandedId === child.id ? cancelReview() : startReview(child)}
@@ -309,11 +309,11 @@ export default function RegistrationsPage() {
                       ) : (
                         <div className="flex gap-2 pt-1">
                           <button type="button" onClick={() => { setRejectingId(child.id); setRejectNote('') }}
-                            className="flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-medium rounded-xl border border-red-500/20 text-red-400 hover:bg-red-500/10 transition-all">
+                            className="flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-medium rounded-xl border border-red-500/20 text-red-400 hover:bg-red-500/10 transition-smooth">
                             <XCircle size={14}/> Reject
                           </button>
                           <button type="button" onClick={() => approve(child)} disabled={saving}
-                            className="flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-medium rounded-xl bg-teal-400 text-[#0D1B2A] hover:bg-teal-300 transition-all disabled:opacity-50">
+                            className="flex-1 flex items-center justify-center gap-1.5 py-2 text-xs font-medium rounded-xl bg-teal-400 text-[#0D1B2A] hover:bg-teal-300 transition-smooth disabled:opacity-50">
                             <CheckCircle2 size={14}/> {saving ? 'Approving…' : 'Approve & Register'}
                           </button>
                         </div>
