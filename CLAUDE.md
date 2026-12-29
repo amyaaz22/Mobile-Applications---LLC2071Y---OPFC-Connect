@@ -20,7 +20,7 @@ Built for the club's daily operations AND as a Year 3 BSc dissertation project.
 - Push to GitHub main → Vercel auto-deploys (takes ~1 min)
 - Always run `npm run build` locally before pushing to catch errors
 - Environment variables are set in Vercel dashboard (NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY)
-- **Before this deploys correctly, run `schema_v3_additions.sql` through `schema_v16_additions.sql` in the Supabase SQL Editor**, in order (all additive — safe on the live DB, and all already applied on the live project as of this writing). v3 adds expenses/income/inventory tables, fixes a profile role-escalation hole, widens payments.type, converts point_rules/global_awards category columns to arrays. v4 frees players.position / announcements.tag / inventory_items.condition from their old CHECK constraints (Club Settings → Dropdown Lists now owns those lists), seeds the new dropdown-list keys, and adds profiles.permissions for granular admin access. v5 adds the field_sheets table (Field Sheets feature). v6 adds payments.reference (optional transaction ref), income.receipt_url, a private `receipts` storage bucket for expense/income attachments, and seeds categories/fees/club_info if missing. v7 adds the `audit_log` table (Super Admin panel's Activity Log). v8 adds income.donor_profile_id (optional link from a donation to the parent who made it, for the Statement of Account). v9 extends `handle_new_user` to also log new signups into `audit_log` (self-registration doesn't go through the app's own `logAudit()`). v10 adds `players.enrollment_status` ('trial'|'active') for the trial-session onboarding flow. v11 fixes two production bugs found in a code audit: `protect_profile_role` was keyed on `auth.uid()`, which is NULL for service-role requests — this silently reverted the role/permissions set by `/api/staff/invite` (a service-role route) back to the trigger's "no admin found, keep old value" branch, so every invited coach landed back on the default `parent` role until manually promoted again; the trigger now also allows `auth.role() = 'service_role'` through. It also adds the missing `income` RLS SELECT policy for `donor_profile_id = auth.uid()` — without it, a parent's Statement of Account silently showed Rs 0 in donations with no error, because the only existing `income` policy was the admin/coach "manage all" one. v12 promotes `assigned_categories`/`permissions` from a UI-level convenience to a real RLS boundary — see RBAC notes below for the design and its two SQL helper functions (`has_area_permission`, `in_category_scope`). v13 adds `player_applications`/`player_application_children` (public self-service registration — see "Player Registration" below) with public insert-only RLS and coach-read/coach-write policies gated by the new `registrations` permission area. v14 adds the Drill Library (phase 1 — see "Drill Library" below): `drills`, plus `training_materials`/`material_chunks` for a future AI-assisted extraction phase, all gated by the new `drill_library` permission area; read stays broad for any coach/admin, writes require the area. v15 adds `session_drills` (Session Plan — assigning Drill Library entries to a specific training session, in order), gated by the `sessions` permission area, not `drill_library`, since assigning is part of session planning done from the session detail page. v16 adds the `registration_window_open()`/`registration_window_status()` helper functions (an optional opens_at/closes_at window on a public form, enforced at the RLS layer, not just hidden client-side — see "Registration Windows" below), tightens `player_applications`/`player_application_children`'s public-insert policies to require the window, and adds `coach_applications` (public self-service "apply to coach" — see "Coach Applications" below) with the same window-gated public-insert pattern.
+- **Before this deploys correctly, run `schema_v3_additions.sql` through `schema_v17_additions.sql` in the Supabase SQL Editor**, in order (all additive — safe on the live DB, and all already applied on the live project as of this writing). v3 adds expenses/income/inventory tables, fixes a profile role-escalation hole, widens payments.type, converts point_rules/global_awards category columns to arrays. v4 frees players.position / announcements.tag / inventory_items.condition from their old CHECK constraints (Club Settings → Dropdown Lists now owns those lists), seeds the new dropdown-list keys, and adds profiles.permissions for granular admin access. v5 adds the field_sheets table (Field Sheets feature). v6 adds payments.reference (optional transaction ref), income.receipt_url, a private `receipts` storage bucket for expense/income attachments, and seeds categories/fees/club_info if missing. v7 adds the `audit_log` table (Super Admin panel's Activity Log). v8 adds income.donor_profile_id (optional link from a donation to the parent who made it, for the Statement of Account). v9 extends `handle_new_user` to also log new signups into `audit_log` (self-registration doesn't go through the app's own `logAudit()`). v10 adds `players.enrollment_status` ('trial'|'active') for the trial-session onboarding flow. v11 fixes two production bugs found in a code audit: `protect_profile_role` was keyed on `auth.uid()`, which is NULL for service-role requests — this silently reverted the role/permissions set by `/api/staff/invite` (a service-role route) back to the trigger's "no admin found, keep old value" branch, so every invited coach landed back on the default `parent` role until manually promoted again; the trigger now also allows `auth.role() = 'service_role'` through. It also adds the missing `income` RLS SELECT policy for `donor_profile_id = auth.uid()` — without it, a parent's Statement of Account silently showed Rs 0 in donations with no error, because the only existing `income` policy was the admin/coach "manage all" one. v12 promotes `assigned_categories`/`permissions` from a UI-level convenience to a real RLS boundary — see RBAC notes below for the design and its two SQL helper functions (`has_area_permission`, `in_category_scope`). v13 adds `player_applications`/`player_application_children` (public self-service registration — see "Player Registration" below) with public insert-only RLS and coach-read/coach-write policies gated by the new `registrations` permission area. v14 adds the Drill Library (phase 1 — see "Drill Library" below): `drills`, plus `training_materials`/`material_chunks` for a future AI-assisted extraction phase, all gated by the new `drill_library` permission area; read stays broad for any coach/admin, writes require the area. v15 adds `session_drills` (Session Plan — assigning Drill Library entries to a specific training session, in order), gated by the `sessions` permission area, not `drill_library`, since assigning is part of session planning done from the session detail page. v16 adds the `registration_window_open()`/`registration_window_status()` helper functions (an optional opens_at/closes_at window on a public form, enforced at the RLS layer, not just hidden client-side — see "Registration Windows" below), tightens `player_applications`/`player_application_children`'s public-insert policies to require the window, and adds `coach_applications` (public self-service "apply to coach" — see "Coach Applications" below) with the same window-gated public-insert pattern. v17 fixes four RLS policies found broader than any real call site needs, caught by an external security review querying the live, deployed `pg_policies` directly rather than reading the schema files — see "Security Fixes (v17)" below for the full writeup: `attendance` INSERT had no check at all (`with_check: true`, literally "anyone"); `training_sessions` had an unauthenticated, unused read-by-scan-token policy that leaked every live scan token in plaintext; `profiles` SELECT let any signed-in parent/player enumerate every other user's email/name/permissions; `fan_card` SELECT was a redundant broad-read on top of two policies that already covered every real reader.
 - Coach/parent invites (Staff & Parents page) send real emails via Supabase Auth — needs an email provider configured in the Supabase project (default Supabase SMTP is rate-limited; for real usage swap in a custom SMTP provider under Auth settings)
 
 ---
@@ -197,6 +197,7 @@ supabase/
   schema_v14_additions.sql  — Additive migration: Drill Library phase 1 — drills, training_materials, material_chunks tables, all gated by the new `drill_library` permission area (run AFTER v13; see "Drill Library" below)
   schema_v15_additions.sql  — Additive migration: session_drills — assigns Drill Library entries to a specific training session, in order (Session Plan), gated by the `sessions` permission area (run AFTER v14; see "Drill Library" below)
   schema_v16_additions.sql  — Additive migration: registration_window_open()/registration_window_status() helpers (opens_at/closes_at window on a public form, enforced via RLS), tightens player_applications/player_application_children's public-insert policies to require the window, and adds coach_applications (public self-service "apply to coach") with the same pattern (run AFTER v15; see "Registration Windows" and "Coach Applications" below)
+  schema_v17_additions.sql  — Corrective migration: fixes four over-broad RLS policies found by an external security review of the live, deployed policies (run AFTER v16; see "Security Fixes (v17)" below)
 ```
 
 ---
@@ -641,6 +642,59 @@ form from day one, not retrofitted later.
   INSERT's implicit RETURNING.
 - Gated by the `coach_registration` window exactly like `/apply` is gated
   by `player_registration` — see "Registration Windows" above.
+
+---
+
+## Security Fixes (v17)
+An external security review (applying an IDOR/BOLA + business-logic abuse
+checklist, the same class of methodology bug bounty hunters use) was run
+directly against the live, deployed `pg_policies` on production — not
+against the schema files in this repo, which is what caught these: all
+four were already live on the production database, in some cases since
+schema v2/v3, and none were visible from reading application code alone.
+
+- **`attendance` INSERT had no check at all** (`with_check: true`,
+  literally "anyone"). No DB trigger and no app-level gate backed it up —
+  Supabase's anon key is public by design (shipped in every client
+  bundle), so any unauthenticated request could `POST` a fabricated
+  attendance row for any player at any session directly against the REST
+  API, bypassing both `/scan` and `/scan/live` and their respective
+  login/token checks entirely. Traced every real writer before fixing:
+  `/scan` (`src/app/scan/page.tsx`) and `/api/attendance/sync` both write
+  via a browser/cookie-session client subject to RLS — tightened to
+  `is_coach_or_admin()`, which is exactly what both already assume true.
+  `/api/scan/verify` (the `/scan/live` no-login path) writes via
+  `createAdminClient()` — the service-role client, which bypasses RLS
+  unconditionally — so it is completely unaffected by this change.
+- **`training_sessions` had an unauthenticated "read by scan token" policy**
+  (`qual: scan_token IS NOT NULL`, no `auth.uid()` check) that let anyone
+  read every session with a live scanner link — including the `scan_token`
+  itself in plaintext, plus `venue`/`date`/`time_start` — not just the one
+  session named in a share link. Confirmed dead code before dropping it:
+  grepped every client-side read of `scan_token` in the repo — the only
+  one is the session-detail page reading a session object it already
+  fetched through the normal, correctly-scoped "authenticated users can
+  read sessions" policy, and `/api/scan/verify`'s own lookup also uses
+  `createAdminClient()`. Nothing in the app relied on this policy existing.
+- **`profiles` SELECT let any signed-in account — parent or player
+  included — read every other user's email, full name, assigned
+  categories, and permissions**, i.e. enumerate the whole user base plus
+  the exact permission grants of every coach/admin. Every real non-staff
+  read in the app filters `.eq('id', user.id)` (`ParentGuard`,
+  `PlayerGuard`, `usePermissionGuard`, both dashboards) — already covered
+  by the separate "Users can read own profile" policy. Narrowed the broad
+  policy to `is_coach_or_admin()`, matching the convention schema v12
+  already established everywhere else.
+- **`fan_card` SELECT was a redundant broad-read** on top of two policies
+  that already covered every real reader (parents via the `guardians`
+  link, coaches/admins via `is_coach_or_admin()`) — no player-role page
+  reads `fan_card` at all. Dropped.
+
+None of the four needed the permission-area system (`has_area_permission`)
+— they were role/ownership gaps, not area gaps — so no new
+`PERMISSION_AREA` or app-code change accompanies this migration; it's
+RLS-only. See `schema_v17_additions.sql` for the exact `drop policy`/
+`create policy` statements and the full reasoning inline.
 
 ---
 
