@@ -107,15 +107,15 @@ export default function ParentStatementPage() {
       </div>
 
       <div className="grid grid-cols-3 gap-3 my-6">
-        <div className="card p-4 text-center">
+        <div className="card-glass p-4 text-center">
           <div className={`text-2xl font-black font-condensed ${outstanding > 0 ? 'text-amber-400' : 'text-green-400'}`}>Rs {outstanding.toLocaleString()}</div>
           <div className="text-white/40 text-xs mt-1">Outstanding</div>
         </div>
-        <div className="card p-4 text-center">
+        <div className="card-glass p-4 text-center">
           <div className="text-2xl font-black font-condensed text-white">Rs {totalPaid.toLocaleString()}</div>
           <div className="text-white/40 text-xs mt-1">Total Paid</div>
         </div>
-        <div className="card p-4 text-center">
+        <div className="card-glass p-4 text-center">
           <div className="text-2xl font-black font-condensed text-teal-400">Rs {totalDonated.toLocaleString()}</div>
           <div className="text-white/40 text-xs mt-1">Contributed</div>
         </div>

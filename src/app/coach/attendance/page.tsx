@@ -58,12 +58,12 @@ export default function AttendancePage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Session list */}
-        <div className="card p-4">
+        <div className="card-glass p-4">
           <h2 className="section-title mb-3">Sessions</h2>
           <div className="space-y-1 max-h-[60vh] overflow-y-auto">
             {sessions.map(s => (
               <button key={s.id} onClick={() => selectSession(s.id)}
-                className={`w-full text-left p-3 rounded-xl transition-all
+                className={`w-full text-left p-3 rounded-xl transition-smooth
                   ${selected === s.id ? 'bg-teal-400/10 border border-teal-400/20' : 'hover:bg-white/5'}`}>
                 <div className={`text-sm font-semibold ${selected === s.id ? 'text-teal-400' : 'text-white'}`}>
                   {s.title}
@@ -85,7 +85,7 @@ export default function AttendancePage() {
                   { label: 'Absent', value: relevantPlayers.length - presentCount, color: 'text-red-400' },
                   { label: 'Rate', value: relevantPlayers.length > 0 ? `${Math.round(100 * presentCount / relevantPlayers.length)}%` : '—', color: 'text-teal-400' },
                 ].map(({ label, value, color }) => (
-                  <div key={label} className="card p-4 text-center">
+                  <div key={label} className="card-glass p-4 text-center">
                     <div className={`text-2xl font-black font-condensed ${color}`}>{value}</div>
                     <div className="text-white/40 text-xs mt-1">{label}</div>
                   </div>

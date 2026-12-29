@@ -121,7 +121,7 @@ export default function AnnouncementsPage() {
       {/* List */}
       <div className="space-y-3">
         {announcements.length === 0 ? (
-          <div className="card p-12 text-center text-white/30">
+          <div className="card-glass p-12 text-center text-white/30">
             <Megaphone size={40} className="mx-auto mb-3 opacity-30"/>
             <p>No announcements yet</p>
           </div>

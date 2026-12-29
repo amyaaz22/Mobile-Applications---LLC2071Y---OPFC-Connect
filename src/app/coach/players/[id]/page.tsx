@@ -168,7 +168,7 @@ export default function PlayerDetailPage() {
       </Link>
 
       {player.enrollment_status === 'trial' && (
-        <div className="card p-4 mb-6 border-amber-500/20 bg-amber-500/5 flex items-center justify-between flex-wrap gap-3">
+        <div className="card-glass p-4 mb-6 border-amber-500/20 bg-amber-500/5 flex items-center justify-between flex-wrap gap-3">
           <div>
             <p className="text-amber-400 text-sm font-bold">Trial Player</p>
             <p className="text-amber-400/70 text-xs mt-0.5">Attending on a trial basis — no entry fee charged yet. Convert once they're ready to officially join.</p>
@@ -190,7 +190,7 @@ export default function PlayerDetailPage() {
         {/* Middle: Info + Stats */}
         <div className="lg:col-span-2 space-y-5">
           {/* Player info */}
-          <div className="card p-5">
+          <div className="card-glass p-5">
             <div className="flex items-start justify-between mb-4">
               <div>
                 <h1 className="text-2xl font-black font-condensed text-white">{player.full_name}</h1>
@@ -225,7 +225,7 @@ export default function PlayerDetailPage() {
 
           {/* Guardian */}
           {player.guardian && (
-            <div className="card p-5">
+            <div className="card-glass p-5">
               <h2 className="section-title mb-3">Guardian</h2>
               <div className="grid grid-cols-2 gap-3">
                 {[
@@ -245,7 +245,7 @@ export default function PlayerDetailPage() {
           )}
 
           {/* Payment history */}
-          <div className="card p-5">
+          <div className="card-glass p-5">
             <div className="flex items-center justify-between mb-3">
               <h2 className="section-title">Payment History</h2>
               <Link href="/coach/payments" className="text-teal-400 text-xs hover:underline">Record payment →</Link>
@@ -271,7 +271,7 @@ export default function PlayerDetailPage() {
           </div>
 
           {/* Points history */}
-          <div className="card p-5">
+          <div className="card-glass p-5">
             <div className="flex items-center justify-between mb-3">
               <h2 className="section-title">Points History</h2>
               <div className="flex items-center gap-3">
@@ -307,7 +307,7 @@ export default function PlayerDetailPage() {
           </div>
 
           {/* Stats editor */}
-          <div className="card p-5">
+          <div className="card-glass p-5">
             <div className="flex items-center justify-between mb-4">
               <h2 className="section-title">Monthly Ratings — {new Date().toLocaleDateString('en', { month: 'long', year: 'numeric' })}</h2>
               {!editStats && (
@@ -387,7 +387,7 @@ export default function PlayerDetailPage() {
           </div>
 
           {/* Attendance history */}
-          <div className="card p-5">
+          <div className="card-glass p-5">
             <h2 className="section-title mb-3">Recent Attendance</h2>
             {attendance.length === 0 ? (
               <p className="text-white/30 text-sm text-center py-4">No attendance records yet</p>

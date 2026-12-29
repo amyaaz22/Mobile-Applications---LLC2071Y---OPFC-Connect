@@ -84,7 +84,7 @@ export default function NewPlayerPage() {
       {/* Step indicator */}
       <div className="flex gap-2 mb-6">
         {['Player Info', 'Guardian Info', 'Confirm'].map((label, i) => (
-          <div key={i} className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold text-center border transition-all
+          <div key={i} className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold text-center border transition-smooth
             ${step === i + 1 ? 'bg-teal-400/10 border-teal-400/30 text-teal-400'
               : step > i + 1 ? 'bg-green-500/10 border-green-500/20 text-green-400'
               : 'border-white/10 text-white/30'}`}>

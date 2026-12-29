@@ -12,7 +12,7 @@ import { usePermissionGuard } from '@/hooks/usePermissionGuard'
 const ChartTooltip = ({ active, payload, label }: any) => {
   if (!active || !payload?.length) return null
   return (
-    <div className="bg-[#112233] border border-white/10 rounded-xl px-3 py-2 text-sm shadow-xl">
+    <div className="card-glass px-3 py-2 text-sm">
       {label && <p className="text-white/50 text-xs mb-1">{label}</p>}
       {payload.map((p: any, i: number) => (
         <p key={i} style={{ color: p.color ?? '#4EC6C6' }} className="font-semibold">
@@ -99,26 +99,26 @@ export default function FinancePage() {
 
       {/* Balance + this month */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <div className="card p-5">
+        <div className="card-glass p-5">
           <p className="text-white/40 text-sm">Club Balance</p>
           <p className={`text-3xl font-black font-condensed mt-1 ${balance >= 0 ? 'text-teal-400' : 'text-red-400'}`}>
             Rs {balance.toLocaleString()}
           </p>
           <p className="text-white/20 text-xs mt-1">All time</p>
         </div>
-        <div className="card p-5">
+        <div className="card-glass p-5">
           <p className="text-white/40 text-sm">This Month</p>
           <p className={`text-3xl font-black font-condensed mt-1 ${netThisMonth >= 0 ? 'text-green-400' : 'text-red-400'}`}>
             {netThisMonth >= 0 ? '+' : ''}Rs {netThisMonth.toLocaleString()}
           </p>
           <p className="text-white/20 text-xs mt-1">Net</p>
         </div>
-        <div className="card p-5">
+        <div className="card-glass p-5">
           <div className="flex items-center gap-2 text-green-400"><TrendingUp size={16}/><p className="text-sm">In</p></div>
           <p className="text-2xl font-black font-condensed text-white mt-1">Rs {(feesThisMonth + incomeThisMonth).toLocaleString()}</p>
           <p className="text-white/20 text-xs mt-1">Fees + donations, this month</p>
         </div>
-        <div className="card p-5">
+        <div className="card-glass p-5">
           <div className="flex items-center gap-2 text-red-400"><TrendingDown size={16}/><p className="text-sm">Out</p></div>
           <p className="text-2xl font-black font-condensed text-white mt-1">Rs {expensesThisMonth.toLocaleString()}</p>
           <p className="text-white/20 text-xs mt-1">Expenses, this month</p>
@@ -127,7 +127,7 @@ export default function FinancePage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
         {/* Trend */}
-        <div className="card p-5">
+        <div className="card-glass p-5">
           <h2 className="section-title mb-4">Cash Flow — Last 6 Months</h2>
           <ResponsiveContainer width="100%" height={220}>
             <LineChart data={trend}>
@@ -142,7 +142,7 @@ export default function FinancePage() {
         </div>
 
         {/* Expense breakdown */}
-        <div className="card p-5">
+        <div className="card-glass p-5">
           <h2 className="section-title mb-4">Expenses by Category</h2>
           {categoryData.length === 0 ? (
             <p className="text-white/30 text-sm text-center py-16">No expenses recorded yet</p>
@@ -165,21 +165,21 @@ export default function FinancePage() {
 
       {/* Quick links */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Link href="/coach/payments" className="card card-hover p-5 flex items-center justify-between group">
+        <Link href="/coach/payments" className="card-glass-hover p-5 flex items-center justify-between group">
           <div>
             <p className="text-white font-semibold text-sm">Player Payments</p>
             <p className="text-white/30 text-xs mt-1">Entry &amp; monthly fees</p>
           </div>
           <Wallet size={20} className="text-teal-400"/>
         </Link>
-        <Link href="/coach/income" className="card card-hover p-5 flex items-center justify-between group">
+        <Link href="/coach/income" className="card-glass-hover p-5 flex items-center justify-between group">
           <div>
             <p className="text-white font-semibold text-sm">Income &amp; Donations</p>
             <p className="text-white/30 text-xs mt-1">Sponsors, fundraisers</p>
           </div>
           <HeartHandshake size={20} className="text-green-400"/>
         </Link>
-        <Link href="/coach/expenses" className="card card-hover p-5 flex items-center justify-between group">
+        <Link href="/coach/expenses" className="card-glass-hover p-5 flex items-center justify-between group">
           <div>
             <p className="text-white font-semibold text-sm">Expenses</p>
             <p className="text-white/30 text-xs mt-1">Everything the club spends</p>

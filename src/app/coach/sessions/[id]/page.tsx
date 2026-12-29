@@ -153,7 +153,7 @@ export default function SessionDetailPage() {
       </Link>
 
       {/* Session header */}
-      <div className="card p-6 mb-6">
+      <div className="card-glass p-6 mb-6">
         <div className="flex items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-2">
@@ -288,11 +288,11 @@ export default function SessionDetailPage() {
                   {/* Manual toggle buttons */}
                   <div className="flex gap-1.5">
                     <button onClick={() => markAttendance(p.id, 'present')}
-                      className={`p-1.5 rounded-lg transition-all ${isPresent ? 'bg-green-500/20 text-green-400' : 'text-white/20 hover:text-green-400 hover:bg-green-500/10'}`}>
+                      className={`p-1.5 rounded-lg transition-smooth ${isPresent ? 'bg-green-500/20 text-green-400' : 'text-white/20 hover:text-green-400 hover:bg-green-500/10'}`}>
                       <CheckCircle size={16}/>
                     </button>
                     <button onClick={() => markAttendance(p.id, 'absent')}
-                      className={`p-1.5 rounded-lg transition-all ${isAbsent ? 'bg-red-500/20 text-red-400' : 'text-white/20 hover:text-red-400 hover:bg-red-500/10'}`}>
+                      className={`p-1.5 rounded-lg transition-smooth ${isAbsent ? 'bg-red-500/20 text-red-400' : 'text-white/20 hover:text-red-400 hover:bg-red-500/10'}`}>
                       <XCircle size={16}/>
                     </button>
                   </div>

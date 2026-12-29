@@ -106,7 +106,7 @@ export default function NewSessionPage() {
           <div className="flex gap-2">
             {[60, 90, 120].map(d => (
               <button key={d} type="button" onClick={() => set('duration_minutes', d)}
-                className={`flex-1 py-2.5 rounded-xl text-sm font-semibold border transition-all
+                className={`flex-1 py-2.5 rounded-xl text-sm font-semibold border transition-smooth
                   ${form.duration_minutes === d ? 'bg-teal-400/10 border-teal-400/30 text-teal-400' : 'border-white/10 text-white/50 hover:border-white/20'}`}>
                 {d}min
               </button>

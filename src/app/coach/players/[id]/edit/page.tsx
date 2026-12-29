@@ -153,7 +153,7 @@ export default function EditPlayerPage() {
 
       <form onSubmit={handleSave} className="space-y-5">
         {/* Photo upload */}
-        <div className="card p-5">
+        <div className="card-glass p-5">
           <h2 className="section-title mb-4">Player Photo</h2>
           <div className="flex items-center gap-5">
             <div className="w-24 h-24 rounded-2xl overflow-hidden bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0">
@@ -293,7 +293,7 @@ export default function EditPlayerPage() {
               </p>
             </div>
             <button type="button" onClick={toggleActive}
-              className={`text-sm font-medium px-4 py-2 rounded-xl border transition-all
+              className={`text-sm font-medium px-4 py-2 rounded-xl border transition-smooth
                 ${player.is_active
                   ? 'text-red-400 border-red-500/30 bg-red-500/10 hover:bg-red-500/20'
                   : 'text-green-400 border-green-500/30 bg-green-500/10 hover:bg-green-500/20'}`}>

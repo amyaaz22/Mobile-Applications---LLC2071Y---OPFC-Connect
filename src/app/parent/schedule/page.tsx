@@ -62,7 +62,7 @@ export default function ParentSchedulePage() {
       <h1 className="page-title mb-1">Training Schedule</h1>
       <p className="text-white/30 text-sm mb-6">Sessions for {category}</p>
       <h2 className="section-title mb-3">Upcoming</h2>
-      {!sessions.length ? <div className="card p-8 text-center text-white/30 mb-6"><Calendar size={36} className="mx-auto mb-3 opacity-30"/><p>No upcoming sessions</p></div>
+      {!sessions.length ? <div className="card-glass p-8 text-center text-white/30 mb-6"><Calendar size={36} className="mx-auto mb-3 opacity-30"/><p>No upcoming sessions</p></div>
         : <div className="space-y-3 mb-8">{sessions.map((s,i) => <SessionTile key={s.id} s={s} isNext={i===0}/>)}</div>}
       {!!past.length && (<><h2 className="section-title mb-3">Past Sessions</h2><div className="space-y-3">{past.map(s => <SessionTile key={s.id} s={s}/>)}</div></>)}
     </div>
